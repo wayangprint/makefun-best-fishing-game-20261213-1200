@@ -12,6 +12,13 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
+// Tidebound Angler — entrypoint for best-fishing-game-20261213-1200.
+// The game itself lives in game/ (canvas, no libraries, no network): charge a cast,
+// hook on the "!" timing cue, then reel against line tension across three spots
+// and twelve species through a six-phase day cycle. This program copies game/ and
+// screenshots/ to the output directory and writes the judge's dossier.json.
+const ENTRY_NAME = 'Tidebound Angler';
+
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,6 +29,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+console.log(`${ENTRY_NAME}: game and screenshots copied, dossier written to ${out}`);
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
