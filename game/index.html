@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Angler</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b2233; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #eaf6fb;
+         display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 10px; }
+  h1 { font-size: 22px; letter-spacing: 2px; margin: 2px 0 8px; text-shadow: 0 2px 8px #0008; }
+  h1 span { color: #ffd166; }
+  #wrap { position: relative; width: min(1180px, 98vw); }
+  canvas { width: 100%; display: block; border-radius: 14px; box-shadow: 0 18px 50px #000a; background: #123; }
+  #hud { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between;
+         pointer-events: none; font-weight: 700; text-shadow: 0 1px 4px #000c; font-size: 15px; }
+  .pill { background: #06283bd9; border: 1px solid #ffffff33; border-radius: 999px; padding: 5px 14px; }
+  #bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  button { background: #0e4a66; color: #eaf6fb; border: 1px solid #ffffff40; border-radius: 10px;
+           padding: 8px 16px; font: 700 14px inherit; cursor: pointer; }
+  button:hover { background: #14698f; }
+  button.on { background: #c98a1b; color: #fff8e6; }
+  button:disabled { opacity: .45; cursor: default; }
+  #hint { margin-top: 8px; font-size: 14px; color: #bfe3f2; text-align: center; max-width: 900px; }
+  #panel { position: absolute; inset: 4% 6%; background: #07293ee8; border: 1px solid #ffffff44; border-radius: 16px;
+           padding: 18px 22px; overflow: auto; display: none; }
+  #panel h2 { color: #ffd166; margin-bottom: 10px; font-size: 20px; }
+  #panel table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  #panel td, #panel th { padding: 5px 8px; border-bottom: 1px solid #ffffff22; text-align: left; }
+  .shoprow { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #ffffff22; }
+  .close { float: right; }
+</style>
+</head>
+<body>
+<h1>TIDEBOUND <span>ANGLER</span></h1>
+<div id="wrap">
+  <canvas id="cv" width="1180" height="620"></canvas>
+  <div id="hud">
+    <div class="pill" id="hudLeft">Day 1 · Dawn</div>
+    <div class="pill" id="hudRight">🪙 0 · 🐟 0</div>
+  </div>
+  <div id="panel"></div>
+</div>
+<div id="bar">
+  <button data-spot="0" class="spot on">🌅 Dawn Pier</button>
+  <button data-spot="1" class="spot">🌿 Mangrove Bend · 120🪙</button>
+  <button data-spot="2" class="spot">🌙 Moonlit Reef · 350🪙</button>
+  <button id="btnLog">📖 Catch Log</button>
+  <button id="btnShop">🛒 Tackle Shop</button>
+  <button id="btnSound">🔊 Sound</button>
+</div>
+<div id="hint">Hold <b>SPACE</b> (or press-and-hold the water) to charge your cast, release to throw.
+When <b>!</b> pops over the bobber, tap fast to hook. Then <b>hold</b> to reel — keep the tension needle
+out of the red, and let go while the fish runs. Rare fish bite at dawn, dusk and under the moon.</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
